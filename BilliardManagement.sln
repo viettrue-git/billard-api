@@ -1,0 +1,55 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{2082B585-BC05-4415-84F3-D9AA018BBBE1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BilliardManagement.API", "src\BilliardManagement.API\BilliardManagement.API.csproj", "{423A102C-F8AC-459F-A535-721F3976BE7E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BilliardManagement.Application", "src\BilliardManagement.Application\BilliardManagement.Application.csproj", "{31656815-A64B-4D2F-942A-21040DCF5647}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BilliardManagement.Domain", "src\BilliardManagement.Domain\BilliardManagement.Domain.csproj", "{3D68F0F7-5CC0-45EF-BF2C-10A9BC5B0749}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BilliardManagement.Infrastructure", "src\BilliardManagement.Infrastructure\BilliardManagement.Infrastructure.csproj", "{129B8AF2-9C3F-4FB5-B0B7-E0005CEB5BAC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BilliardManagement.Shared", "src\BilliardManagement.Shared\BilliardManagement.Shared.csproj", "{38D33E72-AF65-463E-8C83-23F9C8599595}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{423A102C-F8AC-459F-A535-721F3976BE7E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{423A102C-F8AC-459F-A535-721F3976BE7E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{423A102C-F8AC-459F-A535-721F3976BE7E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{423A102C-F8AC-459F-A535-721F3976BE7E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{31656815-A64B-4D2F-942A-21040DCF5647}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{31656815-A64B-4D2F-942A-21040DCF5647}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{31656815-A64B-4D2F-942A-21040DCF5647}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{31656815-A64B-4D2F-942A-21040DCF5647}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3D68F0F7-5CC0-45EF-BF2C-10A9BC5B0749}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3D68F0F7-5CC0-45EF-BF2C-10A9BC5B0749}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3D68F0F7-5CC0-45EF-BF2C-10A9BC5B0749}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3D68F0F7-5CC0-45EF-BF2C-10A9BC5B0749}.Release|Any CPU.Build.0 = Release|Any CPU
+		{129B8AF2-9C3F-4FB5-B0B7-E0005CEB5BAC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{129B8AF2-9C3F-4FB5-B0B7-E0005CEB5BAC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{129B8AF2-9C3F-4FB5-B0B7-E0005CEB5BAC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{129B8AF2-9C3F-4FB5-B0B7-E0005CEB5BAC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{38D33E72-AF65-463E-8C83-23F9C8599595}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{38D33E72-AF65-463E-8C83-23F9C8599595}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{38D33E72-AF65-463E-8C83-23F9C8599595}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{38D33E72-AF65-463E-8C83-23F9C8599595}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{423A102C-F8AC-459F-A535-721F3976BE7E} = {2082B585-BC05-4415-84F3-D9AA018BBBE1}
+		{31656815-A64B-4D2F-942A-21040DCF5647} = {2082B585-BC05-4415-84F3-D9AA018BBBE1}
+		{3D68F0F7-5CC0-45EF-BF2C-10A9BC5B0749} = {2082B585-BC05-4415-84F3-D9AA018BBBE1}
+		{129B8AF2-9C3F-4FB5-B0B7-E0005CEB5BAC} = {2082B585-BC05-4415-84F3-D9AA018BBBE1}
+		{38D33E72-AF65-463E-8C83-23F9C8599595} = {2082B585-BC05-4415-84F3-D9AA018BBBE1}
+	EndGlobalSection
+EndGlobal
