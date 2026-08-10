@@ -44,7 +44,7 @@ public class TablesController : ControllerBase
         try
         {
             var userId = Guid.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
-            var session = await _tableService.OpenTableAsync(id, userId, request.Notes);
+            var session = await _tableService.OpenTableAsync(id, userId, request.Notes, request.OpenedAt);
             await _hub.Clients.All.SendAsync("TableStatusChanged", id, "Occupied");
             return Ok(ApiResponse<Application.DTOs.Sessions.SessionDto>.Ok(session, "Mở bàn thành công"));
         }
@@ -63,6 +63,21 @@ public class TablesController : ControllerBase
             var session = await _tableService.CloseTableAsync(id, userId, request.DiscountAmount, request.PaymentMethod);
             await _hub.Clients.All.SendAsync("TableStatusChanged", id, "Available");
             return Ok(ApiResponse<Application.DTOs.Sessions.SessionDto>.Ok(session, "Đóng bàn và thanh toán thành công"));
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(ApiResponse<string>.Fail(ex.Message));
+        }
+    }
+
+    [HttpPut("{id}/price")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> UpdatePrice(Guid id, [FromBody] UpdateTablePriceRequest request)
+    {
+        try
+        {
+            var table = await _tableService.UpdateHourlyRateAsync(id, request.HourlyRate);
+            return Ok(ApiResponse<Application.DTOs.Tables.TableDto>.Ok(table, "Cập nhật giá bàn thành công"));
         }
         catch (Exception ex)
         {

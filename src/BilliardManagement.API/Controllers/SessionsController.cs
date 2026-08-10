@@ -28,4 +28,32 @@ public class SessionsController : ControllerBase
             return BadRequest(ApiResponse<string>.Fail(ex.Message));
         }
     }
+
+    [HttpPut("{id}/orders/{orderItemId}")]
+    public async Task<IActionResult> UpdateOrder(Guid id, Guid orderItemId, [FromBody] UpdateOrderRequest request)
+    {
+        try
+        {
+            var session = await _orderService.UpdateOrderItemAsync(id, orderItemId, request.Quantity);
+            return Ok(ApiResponse<SessionDto>.Ok(session, "Đã cập nhật sản phẩm"));
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(ApiResponse<string>.Fail(ex.Message));
+        }
+    }
+
+    [HttpDelete("{id}/orders/{orderItemId}")]
+    public async Task<IActionResult> RemoveOrder(Guid id, Guid orderItemId)
+    {
+        try
+        {
+            var session = await _orderService.RemoveOrderItemAsync(id, orderItemId);
+            return Ok(ApiResponse<SessionDto>.Ok(session, "Đã xóa sản phẩm"));
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(ApiResponse<string>.Fail(ex.Message));
+        }
+    }
 }
