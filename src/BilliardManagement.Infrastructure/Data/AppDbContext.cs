@@ -19,6 +19,8 @@ public class AppDbContext : DbContext
     public DbSet<Shift> Shifts => Set<Shift>();
     public DbSet<WorkSchedule> WorkSchedules => Set<WorkSchedule>();
     public DbSet<Invoice> Invoices => Set<Invoice>();
+    public DbSet<StockImport> StockImports => Set<StockImport>();
+    public DbSet<StockImportItem> StockImportItems => Set<StockImportItem>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -129,6 +131,25 @@ public class AppDbContext : DbContext
             e.Property(x => x.PaymentMethod).HasConversion<string>();
             e.HasOne(x => x.Session).WithOne(x => x.Invoice).HasForeignKey<Invoice>(x => x.SessionId);
             e.HasOne(x => x.Cashier).WithMany().HasForeignKey(x => x.CashierId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // StockImport
+        modelBuilder.Entity<StockImport>(e =>
+        {
+            e.HasKey(x => x.Id);
+            e.Property(x => x.SupplierName).HasMaxLength(200).IsRequired();
+            e.Property(x => x.TotalAmount).HasColumnType("decimal(18,2)");
+            e.HasOne(x => x.CreatedByUser).WithMany().HasForeignKey(x => x.CreatedBy).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // StockImportItem
+        modelBuilder.Entity<StockImportItem>(e =>
+        {
+            e.HasKey(x => x.Id);
+            e.Property(x => x.UnitPrice).HasColumnType("decimal(18,2)");
+            e.Property(x => x.LineAmount).HasColumnType("decimal(18,2)");
+            e.HasOne(x => x.StockImport).WithMany(x => x.Items).HasForeignKey(x => x.StockImportId);
+            e.HasOne(x => x.Product).WithMany().HasForeignKey(x => x.ProductId).OnDelete(DeleteBehavior.Restrict);
         });
 
         // Seed data

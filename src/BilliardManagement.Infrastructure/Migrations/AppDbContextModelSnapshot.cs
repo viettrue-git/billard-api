@@ -60,7 +60,7 @@ namespace BilliardManagement.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("584f87a9-3f98-4d34-b2f4-d5e550cb854d"),
+                            Id = new Guid("e2b0d127-2dbb-433b-8de2-32944ac07b00"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Bàn tiêu chuẩn",
                             HourlyRate = 30000m,
@@ -70,7 +70,7 @@ namespace BilliardManagement.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = new Guid("dac2d186-c472-41b8-8e6b-270ad88b9b61"),
+                            Id = new Guid("80520b21-804a-4866-98df-4dcd2afc8160"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Bàn tiêu chuẩn",
                             HourlyRate = 30000m,
@@ -80,7 +80,7 @@ namespace BilliardManagement.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = new Guid("4edae88b-7c44-4820-93ea-d330c2f8b145"),
+                            Id = new Guid("84917f66-62b9-42e5-bb6c-1ddb493539a2"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Bàn tiêu chuẩn",
                             HourlyRate = 30000m,
@@ -90,7 +90,7 @@ namespace BilliardManagement.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = new Guid("8b2676c0-f2ee-406e-8072-464aa430380e"),
+                            Id = new Guid("f1f976b7-cfce-433d-9222-e407c48f693b"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Bàn tiêu chuẩn",
                             HourlyRate = 30000m,
@@ -100,7 +100,7 @@ namespace BilliardManagement.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = new Guid("1f36cd39-e2a9-48bd-82f0-1365dc9d973d"),
+                            Id = new Guid("4330c60c-757f-4d3f-ba91-5f2bf78b4b7d"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Bàn tiêu chuẩn",
                             HourlyRate = 30000m,
@@ -110,7 +110,7 @@ namespace BilliardManagement.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = new Guid("3bfa27d9-c94a-497b-ada4-67c637c845d3"),
+                            Id = new Guid("a38c4e9b-44b3-43f4-b806-8896f6a48fe8"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Bàn tiêu chuẩn",
                             HourlyRate = 30000m,
@@ -120,7 +120,7 @@ namespace BilliardManagement.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = new Guid("8459713b-4669-4ac1-a4f8-3d76b040188f"),
+                            Id = new Guid("2414950f-5f7e-4692-85c5-b44632cb325b"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Bàn VIP",
                             HourlyRate = 50000m,
@@ -130,7 +130,7 @@ namespace BilliardManagement.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = new Guid("7b03d965-cca0-4d08-b338-d54c26ffb58f"),
+                            Id = new Guid("cc444c6a-eefc-411e-881c-d725f4076785"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Bàn VIP",
                             HourlyRate = 50000m,
@@ -313,7 +313,7 @@ namespace BilliardManagement.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("bf9f403f-3d10-4388-bd91-d9bc58807e30"),
+                            Id = new Guid("41b5a28f-20c7-4459-a2d3-442e14a47383"),
                             CategoryId = new Guid("33333333-3333-3333-3333-333333333331"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             IsActive = true,
@@ -324,7 +324,7 @@ namespace BilliardManagement.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = new Guid("75bd3ba1-d59b-4f32-a8e2-5a6c6efd8f9b"),
+                            Id = new Guid("3bd8d939-8998-460b-aee8-3e77b0f70b0b"),
                             CategoryId = new Guid("33333333-3333-3333-3333-333333333331"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             IsActive = true,
@@ -335,7 +335,7 @@ namespace BilliardManagement.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = new Guid("9d0618e5-a864-4a39-a945-90613aa56fa1"),
+                            Id = new Guid("a61935d6-5f45-4090-9da5-f7e27c645853"),
                             CategoryId = new Guid("33333333-3333-3333-3333-333333333331"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             IsActive = true,
@@ -346,7 +346,7 @@ namespace BilliardManagement.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = new Guid("0825057d-5b59-43b2-bdf1-8f00855b177e"),
+                            Id = new Guid("560b33a2-4bd5-4267-bc08-328b491e7fa6"),
                             CategoryId = new Guid("33333333-3333-3333-3333-333333333332"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             IsActive = true,
@@ -357,7 +357,7 @@ namespace BilliardManagement.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = new Guid("75baadf7-40c8-47fc-bea5-f38f0fae1a84"),
+                            Id = new Guid("31cfc583-5418-4d2a-af0c-29fecd53ff82"),
                             CategoryId = new Guid("33333333-3333-3333-3333-333333333332"),
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             IsActive = true,
@@ -514,6 +514,84 @@ namespace BilliardManagement.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("BilliardManagement.Domain.Entities.StockImport", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("CreatedBy")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("ImportDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsVoided")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Note")
+                        .HasColumnType("text");
+
+                    b.Property<string>("SupplierName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<decimal>("TotalAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("VoidedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedBy");
+
+                    b.ToTable("StockImports");
+                });
+
+            modelBuilder.Entity("BilliardManagement.Domain.Entities.StockImportItem", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal>("LineAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("StockImportId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("StockImportId");
+
+                    b.ToTable("StockImportItems");
+                });
+
             modelBuilder.Entity("BilliardManagement.Domain.Entities.TableSession", b =>
                 {
                     b.Property<Guid>("Id")
@@ -613,7 +691,7 @@ namespace BilliardManagement.Infrastructure.Migrations
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Email = "admin@billiard.com",
                             IsActive = true,
-                            PasswordHash = "$2a$11$jzmFVU9IjC6//m.kTL5pQeIrRMRbdJU7Tf/H4XqoUXcR5CWbpvur6",
+                            PasswordHash = "$2a$11$bAdsMqLmhLTIVy4NW/gHY.RWr3vt16r8U1G2i.tJwhWaK3GW2sE6C",
                             Role = "Admin",
                             Username = "admin"
                         });
@@ -724,6 +802,36 @@ namespace BilliardManagement.Infrastructure.Migrations
                     b.Navigation("Table");
                 });
 
+            modelBuilder.Entity("BilliardManagement.Domain.Entities.StockImport", b =>
+                {
+                    b.HasOne("BilliardManagement.Domain.Entities.User", "CreatedByUser")
+                        .WithMany()
+                        .HasForeignKey("CreatedBy")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("CreatedByUser");
+                });
+
+            modelBuilder.Entity("BilliardManagement.Domain.Entities.StockImportItem", b =>
+                {
+                    b.HasOne("BilliardManagement.Domain.Entities.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BilliardManagement.Domain.Entities.StockImport", "StockImport")
+                        .WithMany("Items")
+                        .HasForeignKey("StockImportId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("StockImport");
+                });
+
             modelBuilder.Entity("BilliardManagement.Domain.Entities.TableSession", b =>
                 {
                     b.HasOne("BilliardManagement.Domain.Entities.User", "OpenedByUser")
@@ -787,6 +895,11 @@ namespace BilliardManagement.Infrastructure.Migrations
             modelBuilder.Entity("BilliardManagement.Domain.Entities.Shift", b =>
                 {
                     b.Navigation("WorkSchedules");
+                });
+
+            modelBuilder.Entity("BilliardManagement.Domain.Entities.StockImport", b =>
+                {
+                    b.Navigation("Items");
                 });
 
             modelBuilder.Entity("BilliardManagement.Domain.Entities.TableSession", b =>

@@ -7,4 +7,5 @@ public class DailyReportDto
     public decimal FoodRevenue { get; set; }
     public int TotalSessions { get; set; }
     public int TotalOrders { get; set; }
+    public decimal PurchaseAmount { get; set; }
 }

@@ -16,4 +16,5 @@ public class ActiveSessionDto
     public DateTime OpenedAt { get; set; }
     public string OpenedByName { get; set; } = string.Empty;
     public decimal CurrentAmount { get; set; }
+    public decimal FoodAmount { get; set; }
 }

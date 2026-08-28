@@ -19,6 +19,10 @@ public class ReportService : IReportService
             .Where(i => i.PaidAt >= start && i.PaidAt <= end)
             .ToListAsync();
 
+        var purchaseAmount = await _context.StockImports
+            .Where(s => !s.IsVoided && s.ImportDate >= start && s.ImportDate <= end)
+            .SumAsync(s => (decimal?)s.TotalAmount) ?? 0m;
+
         return new DailyReportDto
         {
             Date = date.ToString("yyyy-MM-dd"),
@@ -28,7 +32,8 @@ public class ReportService : IReportService
             TotalSessions = invoices.Count,
             TotalOrders = await _context.OrderItems
                 .Where(o => o.CreatedAt >= start && o.CreatedAt <= end)
-                .CountAsync()
+                .CountAsync(),
+            PurchaseAmount = purchaseAmount
         };
     }
 

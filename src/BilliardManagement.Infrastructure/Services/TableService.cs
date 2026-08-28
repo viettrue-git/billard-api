@@ -36,6 +36,8 @@ public class TableService : ITableService
         var tables = await _context.BilliardTables
             .Include(t => t.Sessions.Where(s => s.Status == SessionStatus.Active))
                 .ThenInclude(s => s.OpenedByUser)
+            .Include(t => t.Sessions.Where(s => s.Status == SessionStatus.Active))
+                .ThenInclude(s => s.OrderItems)
             .OrderBy(t => t.TableNumber)
             .ToListAsync();
 
@@ -50,6 +52,8 @@ public class TableService : ITableService
         var table = await _context.BilliardTables
             .Include(t => t.Sessions.Where(s => s.Status == SessionStatus.Active))
                 .ThenInclude(s => s.OpenedByUser)
+            .Include(t => t.Sessions.Where(s => s.Status == SessionStatus.Active))
+                .ThenInclude(s => s.OrderItems)
             .FirstOrDefaultAsync(t => t.Id == tableId)
             ?? throw new InvalidOperationException("Không tìm thấy bàn");
 
@@ -71,7 +75,8 @@ public class TableService : ITableService
                 SessionId = activeSession.Id,
                 OpenedAt = activeSession.OpenedAt,
                 OpenedByName = activeSession.OpenedByUser.Username,
-                CurrentAmount = CalculateTableFee(minutes, t.HourlyRate)
+                CurrentAmount = CalculateTableFee(minutes, t.HourlyRate),
+                FoodAmount = activeSession.OrderItems.Sum(o => o.Quantity * o.UnitPrice)
             };
         }
         return new TableDto
