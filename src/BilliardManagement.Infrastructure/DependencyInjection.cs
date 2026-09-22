@@ -14,7 +14,11 @@ public static class DependencyInjection
         services.AddDbContext<AppDbContext>(options =>
             options.UseNpgsql(configuration.GetConnectionString("DefaultConnection")));
 
+        // Bộ nhớ tạm để đếm số lần nhập sai mã PIN quản lý
+        services.AddMemoryCache();
+
         services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<IManagerPinService, ManagerPinService>();
         services.AddScoped<ITableService, TableService>();
         services.AddScoped<IOrderService, OrderService>();
         services.AddScoped<IReservationService, ReservationService>();

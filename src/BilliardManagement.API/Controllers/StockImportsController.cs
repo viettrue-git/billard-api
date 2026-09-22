@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using BilliardManagement.API.Filters;
 using BilliardManagement.Application.Common;
 using BilliardManagement.Application.DTOs.StockImports;
 using BilliardManagement.Application.Interfaces;
@@ -10,6 +11,7 @@ namespace BilliardManagement.API.Controllers;
 [ApiController]
 [Route("api/stock-imports")]
 [Authorize(Roles = "Admin")]
+[RequireManagerPin]
 public class StockImportsController : ControllerBase
 {
     private readonly IStockImportService _service;

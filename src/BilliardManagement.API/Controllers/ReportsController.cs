@@ -1,3 +1,4 @@
+using BilliardManagement.API.Filters;
 using BilliardManagement.Application.Common;
 using BilliardManagement.Application.DTOs.Reports;
 using BilliardManagement.Application.Interfaces;
@@ -9,6 +10,7 @@ namespace BilliardManagement.API.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize(Roles = "Admin")]
+[RequireManagerPin]
 public class ReportsController : ControllerBase
 {
     private readonly IReportService _reportService;

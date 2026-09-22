@@ -8,7 +8,9 @@ COPY billard-api/src/BilliardManagement.Application/BilliardManagement.Applicati
 COPY billard-api/src/BilliardManagement.Domain/BilliardManagement.Domain.csproj src/BilliardManagement.Domain/
 COPY billard-api/src/BilliardManagement.Infrastructure/BilliardManagement.Infrastructure.csproj src/BilliardManagement.Infrastructure/
 COPY billard-api/src/BilliardManagement.Shared/BilliardManagement.Shared.csproj src/BilliardManagement.Shared/
-RUN dotnet restore
+# Chi restore rieng project API va cac project no tham chieu.
+# Khong restore ca solution: solution con chua project test, ma test khong duoc copy vao image.
+RUN dotnet restore src/BilliardManagement.API/BilliardManagement.API.csproj
 
 COPY billard-api/src/ src/
 RUN dotnet publish src/BilliardManagement.API/BilliardManagement.API.csproj -c Release -o /app --no-restore

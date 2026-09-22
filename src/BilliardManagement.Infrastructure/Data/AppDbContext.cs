@@ -1,4 +1,4 @@
-using BilliardManagement.Domain.Entities;
+﻿using BilliardManagement.Domain.Entities;
 using BilliardManagement.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 
@@ -21,10 +21,20 @@ public class AppDbContext : DbContext
     public DbSet<Invoice> Invoices => Set<Invoice>();
     public DbSet<StockImport> StockImports => Set<StockImport>();
     public DbSet<StockImportItem> StockImportItems => Set<StockImportItem>();
+    public DbSet<AppSetting> AppSettings => Set<AppSetting>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        // AppSetting - cấu hình hệ thống dạng key/value (đang dùng cho mã PIN quản lý)
+        modelBuilder.Entity<AppSetting>(e =>
+        {
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Key).HasMaxLength(100).IsRequired();
+            e.Property(x => x.Value).HasMaxLength(500).IsRequired();
+            e.HasIndex(x => x.Key).IsUnique();
+        });
 
         // User
         modelBuilder.Entity<User>(e =>
@@ -163,19 +173,35 @@ public class AppDbContext : DbContext
         {
             Id = adminId,
             Username = "admin",
-            PasswordHash = BCrypt.Net.BCrypt.HashPassword("Admin@123"),
+            // Hash cố định của "Admin@123". Không gọi BCrypt.HashPassword ở đây vì mỗi lần build
+            // sẽ sinh hash khác nhau, khiến EF tạo ra migration thừa.
+            PasswordHash = "$2a$11$bAdsMqLmhLTIVy4NW/gHY.RWr3vt16r8U1G2i.tJwhWaK3GW2sE6C",
             Email = "admin@billiard.com",
             Role = UserRole.Admin,
             IsActive = true,
             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc)
         });
 
+        // Id của bàn và sản phẩm phải cố định. Nếu sinh Id ngẫu nhiên thì mỗi lần build EF sẽ
+        // thấy dữ liệu seed đổi và tạo migration xóa/chèn lại toàn bộ bản ghi - rất nguy hiểm với DB đang chạy.
+        var tableIds = new[]
+        {
+            new Guid("e2b0d127-2dbb-433b-8de2-32944ac07b00"),
+            new Guid("80520b21-804a-4866-98df-4dcd2afc8160"),
+            new Guid("84917f66-62b9-42e5-bb6c-1ddb493539a2"),
+            new Guid("f1f976b7-cfce-433d-9222-e407c48f693b"),
+            new Guid("4330c60c-757f-4d3f-ba91-5f2bf78b4b7d"),
+            new Guid("a38c4e9b-44b3-43f4-b806-8896f6a48fe8"),
+            new Guid("2414950f-5f7e-4692-85c5-b44632cb325b"),
+            new Guid("cc444c6a-eefc-411e-881c-d725f4076785")
+        };
+
         // Seed 8 tables
         for (int i = 1; i <= 8; i++)
         {
             modelBuilder.Entity<BilliardTable>().HasData(new BilliardTable
             {
-                Id = Guid.NewGuid(),
+                Id = tableIds[i - 1],
                 TableNumber = $"B{i:D2}",
                 TableType = i <= 6 ? TableType.Standard : TableType.VIP,
                 HourlyRate = i <= 6 ? 30000 : 50000,
@@ -202,11 +228,11 @@ public class AppDbContext : DbContext
 
         // Seed products
         modelBuilder.Entity<Product>().HasData(
-            new Product { Id = Guid.NewGuid(), CategoryId = catDrinkId, Name = "Nước ngọt Pepsi", Price = 15000, Unit = "lon", Stock = 100, IsActive = true, CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc) },
-            new Product { Id = Guid.NewGuid(), CategoryId = catDrinkId, Name = "Bia Tiger", Price = 25000, Unit = "lon", Stock = 100, IsActive = true, CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc) },
-            new Product { Id = Guid.NewGuid(), CategoryId = catDrinkId, Name = "Nước suối", Price = 10000, Unit = "chai", Stock = 200, IsActive = true, CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc) },
-            new Product { Id = Guid.NewGuid(), CategoryId = catSnackId, Name = "Hướng dương", Price = 20000, Unit = "gói", Stock = 50, IsActive = true, CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc) },
-            new Product { Id = Guid.NewGuid(), CategoryId = catSnackId, Name = "Mực khô", Price = 35000, Unit = "gói", Stock = 30, IsActive = true, CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc) }
+            new Product { Id = new Guid("41b5a28f-20c7-4459-a2d3-442e14a47383"), CategoryId = catDrinkId, Name = "Nước ngọt Pepsi", Price = 15000, Unit = "lon", Stock = 100, IsActive = true, CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc) },
+            new Product { Id = new Guid("3bd8d939-8998-460b-aee8-3e77b0f70b0b"), CategoryId = catDrinkId, Name = "Bia Tiger", Price = 25000, Unit = "lon", Stock = 100, IsActive = true, CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc) },
+            new Product { Id = new Guid("a61935d6-5f45-4090-9da5-f7e27c645853"), CategoryId = catDrinkId, Name = "Nước suối", Price = 10000, Unit = "chai", Stock = 200, IsActive = true, CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc) },
+            new Product { Id = new Guid("560b33a2-4bd5-4267-bc08-328b491e7fa6"), CategoryId = catSnackId, Name = "Hướng dương", Price = 20000, Unit = "gói", Stock = 50, IsActive = true, CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc) },
+            new Product { Id = new Guid("31cfc583-5418-4d2a-af0c-29fecd53ff82"), CategoryId = catSnackId, Name = "Mực khô", Price = 35000, Unit = "gói", Stock = 30, IsActive = true, CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc) }
         );
     }
 }

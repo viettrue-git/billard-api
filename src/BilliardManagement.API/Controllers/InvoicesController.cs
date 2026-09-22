@@ -1,3 +1,4 @@
+using BilliardManagement.API.Filters;
 using BilliardManagement.Application.Common;
 using BilliardManagement.Application.DTOs.Invoices;
 using BilliardManagement.Application.Interfaces;
@@ -9,6 +10,7 @@ namespace BilliardManagement.API.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize(Roles = "Admin")]
+[RequireManagerPin]
 public class InvoicesController : ControllerBase
 {
     private readonly IInvoiceService _invoiceService;
