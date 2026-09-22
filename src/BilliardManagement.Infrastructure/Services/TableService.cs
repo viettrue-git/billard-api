@@ -1,4 +1,4 @@
-using BilliardManagement.Application.DTOs.Sessions;
+﻿using BilliardManagement.Application.DTOs.Sessions;
 using BilliardManagement.Application.DTOs.Tables;
 using BilliardManagement.Application.Interfaces;
 using BilliardManagement.Domain.Entities;
@@ -10,6 +10,8 @@ namespace BilliardManagement.Infrastructure.Services;
 
 public class TableService : ITableService
 {
+    /// <summary>Bật/tắt giảm giá theo giờ chơi. Đang TẮT tạm thời - đổi thành true để bật lại.</summary>
+    private const bool DiscountEnabled = false;
     private const decimal DiscountPerHourAfterThreshold = 5000m;
     private const int DiscountThresholdMinutes = 180;
 
@@ -22,7 +24,7 @@ public class TableService : ITableService
         if (minutes <= 0)
             return 0m;
 
-        if (minutes <= DiscountThresholdMinutes)
+        if (!DiscountEnabled || minutes <= DiscountThresholdMinutes)
             return (decimal)(minutes / 60.0) * hourlyRate;
 
         var discountedRate = Math.Max(hourlyRate - DiscountPerHourAfterThreshold, 0m);
